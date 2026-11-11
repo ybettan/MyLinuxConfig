@@ -48,9 +48,12 @@ The function isolates the profile by setting the `XDG_CONFIG_HOME`,
 defaults and running `opencode --standalone`. This keeps the private profile in
 use even when launched from a shell that inherited the EnMaaS `XDG_*` variables.
 
-It defaults to `openai/gpt-6-luna` at `xhigh` reasoning with a 872k context
-window. Connect the private OpenAI account once with `/connect` and choose
-**Sign in with ChatGPT**.
+The private profile configures `openai/gpt-6-luna` with `xhigh` reasoning and an
+872k-token context window. Connect the private OpenAI account once with
+`/connect` and choose **Sign in with ChatGPT**.
+
+Neither profile pins a default model, so switching between Build and Plan keeps
+your selected model.
 
 ## OpenCode EnMaaS (corporate)
 
