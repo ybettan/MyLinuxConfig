@@ -31,6 +31,9 @@ This is a manual step: it is not part of `make all`, and `.netrc` is never
 tracked in this repository. If EnMaaS returns `401 Unauthorized`, replace the
 `api.enmaas.devshift.net` entry with a valid EnMaaS key.
 
+GitHub credentials do not belong in `.netrc`: `gh` reads its login from
+`GH_CONFIG_DIR` (see the OpenCode profiles below), not from `.netrc`.
+
 ## OpenCode private (default)
 
 The private profile config is tracked at `dotfiles/opencode/opencode.json` and
@@ -79,6 +82,7 @@ fully isolated directories:
 | `XDG_STATE_HOME` | Service registration and prompt history. |
 | `XDG_CACHE_HOME` | Caches. |
 | `JIRA_CONFIG_FILE` | Normal Jira CLI config (`~/.config/.jira/.config.yml`), or your `JIRA_CONFIG_FILE` override. |
+| `GH_CONFIG_DIR` | Shared GitHub CLI config (`~/.config/gh`), or your `GH_CONFIG_DIR` override. |
 
 `--standalone` runs a private server tied to this TUI, so it always sees
 `ENMAAS_KEY` and this profile's directories instead of a shared server started
@@ -88,6 +92,10 @@ The isolated `XDG_CONFIG_HOME` would otherwise hide the Jira CLI config from
 `~/.config/.jira`. Both profiles therefore set `JIRA_CONFIG_FILE` to
 `~/.config/.jira/.config.yml`, or to your own `JIRA_CONFIG_FILE` when it is
 already set, so `jira` keeps reading its token from `~/.netrc`.
+
+For the same reason, both profiles set `GH_CONFIG_DIR` to `~/.config/gh`, or to
+your own `GH_CONFIG_DIR` when it is already set, so `gh` reuses the login from
+the terminal instead of looking for one under the isolated `XDG_CONFIG_HOME`.
 
 ### Google Workspace MCP (EnMaaS profile)
 
