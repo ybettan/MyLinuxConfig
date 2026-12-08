@@ -17,6 +17,7 @@ links+=("taskrc")
 links+=("bugwarriorrc")
 links+=("logid.cfg")
 links+=("claude")
+links+=("opencode")
 [[ $os == "Darwin" ]] && links+=("alacritty.yml")
 
 for l in ${links[*]}; do
@@ -31,6 +32,14 @@ for l in ${links[*]}; do
         mkdir -p ~/.claude
         ln -s -f $(pwd)/dotfiles/claude/statusline.sh ~/.claude/statusline.sh && echo "linked dotfile claude/statusline.sh" || failedLinks+=($l)
         ln -s -f $(pwd)/dotfiles/claude/settings.json ~/.claude/settings.json && echo "linked dotfile claude/settings.json" || failedLinks+=($l)
+    elif [[ $l == "opencode" ]]; then
+        mkdir -p ~/.config/opencode/opencode ~/.config/opencode-enmaas/opencode
+        ln -s -f "$(pwd)/dotfiles/opencode/opencode.json" \
+            ~/.config/opencode/opencode/opencode.json \
+            && echo "linked dotfile opencode/opencode.json to ~/.config/opencode/opencode" || failedLinks+=($l)
+        ln -s -f "$(pwd)/dotfiles/opencode/enmaas.opencode.json" \
+            ~/.config/opencode-enmaas/opencode/opencode.json \
+            && echo "linked dotfile opencode/enmaas.opencode.json to ~/.config/opencode-enmaas/opencode" || failedLinks+=($l)
     elif [[ $l == "logid.cfg" ]]; then
         sudo ln -s -f $(pwd)/dotfiles/logid.cfg /etc/logid.cfg
     else

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-6-luna",
+  "update": "disable",
+  "plugins": ["-opencode.provider.openai-context-caps"],
+  "providers": {
+    "openai": {
+      "models": {
+        "gpt-6-luna": {
+          "settings": { "reasoningEffort": "xhigh" },
+          "limit": { "context": 872000, "output": 128000 }
+        }
+      }
+    }
+  }
+}
