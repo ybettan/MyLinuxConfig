@@ -111,13 +111,16 @@ _opencode_profile() {
         XDG_DATA_HOME="$HOME/.local/share/$profile"
         XDG_STATE_HOME="$HOME/.local/state/$profile"
         XDG_CACHE_HOME="$HOME/.cache/$profile"
+        # The isolated XDG_CONFIG_HOME hides ~/.config/.jira from the Jira CLI.
+        # Point it at the normal config so ~/.netrc token lookup still works.
+        JIRA_CONFIG_FILE="${JIRA_CONFIG_FILE:-$HOME/.config/.jira/.config.yml}"
     )
 
-    if [[ ${1-} == "service" ]]; then
-        env "${env_vars[@]}" opencode "$@"
-    else
-        env "${env_vars[@]}" opencode --standalone "$@"
-    fi
+    # Service commands manage the profile's shared service and reject --standalone.
+    local -a standalone=()
+    [[ ${1-} != "service" ]] && standalone=(--standalone)
+
+    env "${env_vars[@]}" opencode "${standalone[@]}" "$@"
 }
 
 opencode() {
