@@ -40,6 +40,10 @@ for l in ${links[*]}; do
         ln -s -f "$(pwd)/dotfiles/opencode/enmaas.opencode.json" \
             ~/.config/opencode-enmaas/opencode/opencode.json \
             && echo "linked dotfile opencode/enmaas.opencode.json to ~/.config/opencode-enmaas/opencode" || failedLinks+=($l)
+        for opencode_home in ~/.config/opencode/opencode ~/.config/opencode-enmaas/opencode; do
+            ln -s -f "$(pwd)/dotfiles/opencode/cli.json" "$opencode_home/cli.json" \
+                && echo "linked dotfile opencode/cli.json to $opencode_home" || failedLinks+=($l)
+        done
     elif [[ $l == "logid.cfg" ]]; then
         sudo ln -s -f $(pwd)/dotfiles/logid.cfg /etc/logid.cfg
     else

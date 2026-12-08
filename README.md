@@ -33,8 +33,9 @@ tracked in this repository. If EnMaaS returns `401 Unauthorized`, replace the
 
 ## OpenCode private (default)
 
-`make link` links the private profile config from `dotfiles/opencode/opencode.json`
-to `~/.config/opencode/opencode/opencode.json`.
+The private profile config is tracked at `dotfiles/opencode/opencode.json` and
+its TUI settings at `dotfiles/opencode/cli.json`. `make link` links both to
+`~/.config/opencode/opencode/`.
 
 Start it with:
 
@@ -53,9 +54,10 @@ window. Connect the private OpenAI account once with `/connect` and choose
 
 ## OpenCode EnMaaS (corporate)
 
-`make link` links the EnMaaS profile config from
-`dotfiles/opencode/enmaas.opencode.json` to
-`~/.config/opencode-enmaas/opencode/opencode.json`.
+The EnMaaS profile config is tracked at `dotfiles/opencode/enmaas.opencode.json`
+and its TUI settings at `dotfiles/opencode/cli.json`. `make link` links the
+config to `~/.config/opencode-enmaas/opencode/opencode.json` and the shared TUI
+settings to both profiles.
 
 Start the profile with:
 
@@ -69,7 +71,7 @@ fully isolated directories:
 | Variable | Purpose |
 | --- | --- |
 | `ENMAAS_KEY` | Provider credential declared in `providers.enmaas.env`; scoped to this command. |
-| `XDG_CONFIG_HOME` | Profile config (`opencode.json`). |
+| `XDG_CONFIG_HOME` | Profile config (`opencode.json`, `cli.json`). |
 | `XDG_DATA_HOME` | Database, sessions, snapshots, logs. |
 | `XDG_STATE_HOME` | Service registration and prompt history. |
 | `XDG_CACHE_HOME` | Caches. |
@@ -77,3 +79,18 @@ fully isolated directories:
 `--standalone` runs a private server tied to this TUI, so it always sees
 `ENMAAS_KEY` and this profile's directories instead of a shared server started
 with different settings.
+
+## OpenCode TUI keybindings
+
+Both profiles map `Ctrl+u` / `Ctrl+d` to half-page transcript scrolling,
+matching nvim and tmux. `Ctrl+g` jumps to the last message. The conflicting
+default bindings are remapped:
+
+- `Ctrl+Alt+u` deletes to the start of the line.
+- `Delete` and `Shift+Delete` delete characters.
+- `Ctrl+c` and `<leader>q` exit.
+- `<leader>d` deletes a session.
+
+These keys scroll inside OpenCode's full TUI. tmux copy mode still cannot see
+the full transcript because the TUI owns it internally; `opencode mini` writes
+the whole transcript to normal scrollback if that behavior is needed.
