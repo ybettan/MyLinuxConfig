@@ -138,12 +138,29 @@ These keys scroll inside OpenCode's full TUI. tmux copy mode still cannot see
 the full transcript because the TUI owns it internally; `opencode mini` writes
 the whole transcript to normal scrollback if that behavior is needed.
 
+## OpenCode plugins
+
+`make link` links the shared `dotfiles/opencode/plugins/` directory into both
+profiles' config directories, so a plugin added there loads for `opencode` and
+`opencode-enmaas` without further linking. If an older per-plugin `plugins/`
+directory still exists, move it aside once and rerun `make link`.
+
 ## OpenCode profile indicator
 
 The `opencode` and `opencode-enmaas` wrappers export `OPENCODE_PROFILE_NAME`
-(`private` or `enmaas`). The TUI plugin at
+(`private` or `enmaas`). The plugin at
 `dotfiles/opencode/plugins/profile/tui.tsx` reads it and renders
-`[profile: <name>]` in the prompt footer status row, so the active profile stays
-visible for the whole session. `make link` symlinks the plugin into both
-profiles' config directories, and the indicator is hidden when the variable is
-not set.
+`[profile: <name>]` in the prompt footer status row, so the active profile
+stays visible for the whole session. The indicator is hidden when the
+variable is not set.
+
+## OpenCode tmux attention alerts
+
+The TUI plugin at `dotfiles/opencode/plugins/tmux-attention/tui.ts` rings the
+terminal bell from its pane when a turn finishes or fails, or when a session or
+one of its subagents needs an approval or question answered. tmux's built-in
+`monitor-bell` then highlights the window label in red using the existing
+`window-status-bell-style`; selecting the window clears it. OpenCode's own
+notification and sound alerts are untouched, and the plugin does nothing
+outside tmux. It loads in both profiles through the shared
+`dotfiles/opencode/plugins/` directory.

@@ -43,9 +43,15 @@ for l in ${links[*]}; do
         for opencode_home in ~/.config/opencode/opencode ~/.config/opencode-enmaas/opencode; do
             ln -s -f "$(pwd)/dotfiles/opencode/cli.json" "$opencode_home/cli.json" \
                 && echo "linked dotfile opencode/cli.json to $opencode_home" || failedLinks+=($l)
-            mkdir -p "$opencode_home/plugins"
-            ln -s -f -n "$(pwd)/dotfiles/opencode/plugins/profile" "$opencode_home/plugins/profile" \
-                && echo "linked dotfile opencode/plugins/profile to $opencode_home/plugins" || failedLinks+=($l)
+            # ln treats a real directory as a target directory and would nest
+            # the link inside it, so require a one-time manual move first.
+            if [[ -d $opencode_home/plugins && ! -L $opencode_home/plugins ]]; then
+                echo "move $opencode_home/plugins aside once, then rerun make link" >&2
+                failedLinks+=($l)
+                continue
+            fi
+            ln -s -f -n "$(pwd)/dotfiles/opencode/plugins" "$opencode_home/plugins" \
+                && echo "linked dotfile opencode/plugins to $opencode_home" || failedLinks+=($l)
         done
     elif [[ $l == "logid.cfg" ]]; then
         sudo ln -s -f $(pwd)/dotfiles/logid.cfg /etc/logid.cfg
