@@ -161,6 +161,17 @@ terminal bell from its pane when a turn finishes or fails, or when a session or
 one of its subagents needs an approval or question answered. tmux's built-in
 `monitor-bell` then highlights the window label in red using the existing
 `window-status-bell-style`; selecting the window clears it. OpenCode's own
-notification and sound alerts are untouched, and the plugin does nothing
-outside tmux. It loads in both profiles through the shared
-`dotfiles/opencode/plugins/` directory.
+notification and sound alerts are untouched. The plugin loads in both profiles
+through the shared `dotfiles/opencode/plugins/` directory.
+
+When OpenCode runs over SSH and tmux runs only on your local machine, install
+the plugin on the SSH host and create an empty `tmux-attention-ssh` file next
+to that profile's `cli.json`. For example, for EnMaaS, run this on the SSH host:
+
+```sh
+touch ~/.config/opencode-enmaas/opencode/tmux-attention-ssh
+```
+
+With that file present, a TUI running directly in an SSH terminal sends bells
+through SSH without checking which local tmux window is selected. The usual
+background-window check still applies when OpenCode itself runs inside tmux.
