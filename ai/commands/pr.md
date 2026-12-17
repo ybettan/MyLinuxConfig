@@ -145,41 +145,36 @@ at the new caller, not the helper. Report only findings tied to an added line.
 
 ## `revise`
 
-- Use the current PR diff to identify the logical sections the PR adds or
-  changes, then review those sections as a whole. Follow the affected behavior
-  through unchanged branches and directly affected callers or helpers, even
-  across files. A blocker can surface in unchanged code if the PR changes the
-  behavior or contract it relies on. Don't expand into unrelated code.
-- Identify the reviewer with the configured GitHub account probe above.
-  Read the PR's inline review threads, including resolved and outdated threads,
-  using GitHub GraphQL `reviewThreads`. Independently paginate threads and
-  each thread's comments. Use other participants' comments only as context.
-  If identity or threads are unavailable, say what could not be verified.
-- Verify the intent of every actionable inline request from that reviewer in
-  the latest code, regardless of author replies or thread state. Read the full
-  current PR diff as if it were the first submission: do the fixes fit
-  together and serve the PR's purpose? Look for concrete gaps left by
-  workarounds, such as competing sources of truth or duplicate paths with
-  different retry or cleanup behavior. When one remains, suggest addressing
-  it in the owning path rather than layering on another special case. Judge
-  the final code, not the number of patches or commits. Don't ask for
-  unrelated refactoring or treat style preferences as blockers.
-- For each request report **Fixed** when the final code meets its intent
-  cleanly, **Still open** when it's unmet or partial or the fix leaves a
-  concrete gap, or **Can't verify** when evidence is missing. If the requested
-  behavior now works but a gap remains, distinguish the two. Give one short
-  reason and a code or thread reference. If there are no prior actionable
-  comments, say so instead of claiming fixes.
-- Look for newly introduced blockers in the changes since the review. Use the
-  reviewed commit when available, comparing snapshots after a force-push
-  rather than assuming ancestry. If the earlier snapshot is unavailable, say
-  so and check the current PR diff. Draft a second round only for remaining or
-  newly introduced blockers. Use the current net diff, not the revision diff,
-  to anchor new inline drafts. Follow up in the original thread for the same
-  blocker, even if the thread is outdated; don't duplicate it or revive an
-  issue that the current code no longer has. If a verified blocker has neither
-  a relevant added-line anchor nor an existing thread, report it in chat with
-  a code reference, not under **Draft comments**.
+- Establish the review round. Identify the reviewer with the configured GitHub
+  account probe above. Find that reviewer's latest submitted review and the
+  commit it reviewed. Read the inline threads, including resolved and outdated
+  ones, using GitHub GraphQL `reviewThreads`. Independently paginate threads and
+  each thread's comments. Include actionable requests from the latest review,
+  plus older requests only if the reviewer explicitly carried them forward in
+  that round. An open or outdated thread alone does not carry a request forward.
+  Use other participants' comments and older threads only as context. If identity,
+  the review, or threads are unavailable, say what could not be verified.
+- Verify the requests on the current head, regardless of author replies or
+  thread state. Compare the reviewed snapshot with the current head, including
+  after a rebase or force-push; don't assume ancestry. Read the full current PR
+  diff and directly affected code to trace each fix and spot regressions from
+  this revision, not to start a fresh review. If the earlier snapshot is
+  unavailable, verify the in-scope requests on the current head and say that
+  you couldn't isolate the revision. Don't treat the full PR diff as changes
+  since the last review.
+- For each in-scope request report **Fixed** if the current code meets its
+  intent, **Still open** if it remains unmet or the fix leaves a gap that
+  defeats that intent, or **Can't verify** if evidence is missing. Give one
+  short reason and a code or thread reference. A separate issue doesn't change
+  a **Fixed** verdict. If the round has no actionable inline requests, say so.
+- Draft follow-ups only for blockers from this round that are still unmet, or
+  blocking production regressions introduced since the reviewed snapshot. For
+  an unmet request, follow up in the original thread, even if outdated; don't
+  duplicate it or revive a fixed issue. Anchor new inline drafts to added lines
+  in the current net PR diff, not the revision diff. If a verified blocker has
+  neither a relevant added-line anchor nor an existing thread, report it in
+  chat with a code reference, not under **Draft comments**. Leave older findings
+  outside this round to a separate `/pr review`.
 
 ## Review response
 
