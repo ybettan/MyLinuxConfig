@@ -145,6 +145,21 @@ profiles' config directories, so a plugin added there loads for `opencode` and
 `opencode-enmaas` without further linking. If an older per-plugin `plugins/`
 directory still exists, move it aside once and rerun `make link`.
 
+## OpenCode commands
+
+`make link-ai` symlinks the Markdown files in `ai/commands/` individually into
+`~/.opencode/commands/`, shared by both OpenCode profiles. `make link` and
+`make all` include this step. Existing commands are not overwritten; the
+linker reports any conflicting path so you can move it aside.
+
+Edit `ai/commands/pr.md` to update `/pr review`, `/pr revise`, or
+`/pr fix-comments`. The command uses the active session's workspace, so starting
+OpenCode in an OSAC checkout still gives it that repository's context.
+If you have an older OSAC-local `.opencode/commands/pr.md`, verify the shared
+command loads from another workspace, then move the project copy out of
+`.opencode/commands/` as a backup. Otherwise the project copy overrides the
+shared command.
+
 ## OpenCode profile indicator
 
 The `opencode` and `opencode-enmaas` wrappers export `OPENCODE_PROFILE_NAME`
