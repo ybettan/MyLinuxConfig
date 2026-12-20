@@ -169,6 +169,18 @@ The `opencode` and `opencode-enmaas` wrappers export `OPENCODE_PROFILE_NAME`
 stays visible for the whole session. The indicator is hidden when the
 variable is not set.
 
+## OpenCode Go quota indicator
+
+When an OpenCode Go model is selected, both profiles show the percentage of
+the shared Go allowance used in the 5-hour, weekly, and monthly windows.
+The badge appears in the home footer or above the session prompt and
+refreshes once a minute while visible.
+
+Add a `machine opencode.ai` entry to `~/.netrc` with `login opencode` and
+your Go-subscribed OpenCode Console API token as the `password`. Keep the
+file at mode `600`. The plugin uses only that entry and calls OpenCode's
+usage endpoint directly; it doesn't send prompts or contact EnMaaS.
+
 ## OpenCode tmux attention alerts
 
 The TUI plugin at `dotfiles/opencode/plugins/tmux-attention/tui.ts` rings the
