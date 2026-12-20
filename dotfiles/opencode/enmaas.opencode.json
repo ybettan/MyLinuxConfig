@@ -25,6 +25,10 @@
          "rits/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
            "name": "DeepSeek V4.1 Flash",
            "limit": { "context": 1048576, "output": 384000 }
+         },
+         "rits/Amazon-FMR/Ergo": {
+           "name": "Amazon Ergo",
+           "limit": { "context": 1000000 }
          }
       }
     },
