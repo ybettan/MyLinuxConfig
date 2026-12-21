@@ -283,18 +283,24 @@ links instead of repeating the analysis.
 
 ### Discuss and record decisions
 
+- Count the logical chunks to review after grouping and deduplicating feedback,
+  not the individual comments. If feedback is incomplete, make clear that the
+  count covers only the feedback you could read. If there are no chunks, say
+  **No chunks to review** and skip the walkthrough.
 - In the default interactive mode, present one group at a time, highest
-  priority first. Include a short **Background**, **What the reviewer is
-  asking**, and **Suggested fix** (or why no change is needed), with the
-  relevant comment links. Discuss it and wait for the user's decision before
-  moving to the next group. Record what was approved, changed, declined, or
-  deferred, including constraints and the intended handling of each thread.
+  priority first. Put **Chunk X of N** immediately before each **Background**
+  section. Include a short **Background**, **What the reviewer is asking**,
+  and **Suggested fix** (or why no change is needed), with the relevant comment
+  links. Discuss it and wait for the user's decision before moving to the next
+  group. Record what was approved, changed, declined, or deferred, including
+  constraints and the intended handling of each thread.
   Approval here records the decision only; it never authorizes code edits,
   publishing, or PR approval.
-- In `--auto`, choose and record the smallest justified fix or other outcome
-  for every group without asking the user to approve individual decisions.
-  Defer issues that can't be verified rather than guessing. The same Plan
-  mode and handoff rules apply.
+- In `--auto`, announce **N chunks to review** before presenting decisions or
+  any **Background** section. Choose and record the smallest justified fix or
+  other outcome for every group without asking the user to approve individual
+  decisions. Defer issues that can't be verified rather than guessing. The same
+  Plan mode and handoff rules apply.
 - In both forms, do not implement backward compatibility, upgrades, or
   migrations requested only to preserve old behavior. Record a short,
   specific explanation that backward compatibility isn't required. If the
